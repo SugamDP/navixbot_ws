@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="EvaluationBT">
+    <RecoveryNode number_of_retries="1">
+      
+      <!-- Main navigation sequence -->
+      <PipelineSequence>
+        
+        <!-- ComputePathToPose with very low rate to simulate "once per goal" -->
+        <RateController hz="0.01">  <!-- 1 tick every 100 seconds -->
+          <ComputePathToPose goal="{goal}" planner_id="GridBased" path="{path}"/>
+        </RateController>
+        
+        <!-- Follow the generated path -->
+        <FollowPath controller_id="FollowPath" path="{path}"/>
+      
+      </PipelineSequence>
+
+      <!-- Recovery behavior if navigation fails -->
+      <Sequence>
+        <Spin spin_dist="1.57"/>      <!-- Rotate 90° if blocked -->
+        <Wait wait_duration="5"/>      <!-- Wait 5 seconds -->
+        <BackUp backup_dist="0.3" backup_speed="0.15"/> <!-- Move back 30cm -->
+      </Sequence>
+
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

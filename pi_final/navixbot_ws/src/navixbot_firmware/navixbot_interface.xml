@@ -1,0 +1,14 @@
+<!-- Register the navixbot hardware interface as a plugin-->
+<library path="navixbot_firmware">
+
+
+    <!-- Define the class implementing hardware_interface::SystemInterface -->
+    <class name="navixbot_firmware/navixbotInterface"
+            type="navixbot_firmware::navixbotInterface" 
+            base_class_type="hardware_interface::SystemInterface">
+            
+        <description>
+            navixbot_hardware_interface
+        </description>
+    </class>
+</library> 

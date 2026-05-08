@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="navixbot" >
+
+    <ros2_control name="RobotSystem" type="system">
+
+
+        <!-- launch gz control for simulation or actual control for real hardware-->
+
+        <xacro:if value="$(arg is_sim)">
+
+
+            <!-- argument is_ignition is set to true for ROS2 humble distro-->
+
+
+            <!-- commented because this is no longer supported --> <!--removed for testing-->
+
+
+            <xacro:if value="$(arg is_ignition)">
+                <hardware>
+                    <plugin>ign_ros2_control/IgnitionSystem</plugin>
+                </hardware>
+            </xacro:if>
+
+            <xacro:unless value="$(arg is_ignition)">
+                <hardware>
+                    <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+                </hardware>
+            </xacro:unless>
+            
+
+            <!-- new versin jazzy compatible, removed for testing -->
+            <!-- gazebo control plugin -->
+            <!--
+            <hardware>
+                <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+            </hardware>  
+            -->
+        </xacro:if>
+        
+        <xacro:unless value="$(arg is_sim)">
+            <hardware>
+                <plugin>navixbot_firmware/navixbotInterface</plugin>
+                <param name="port">/dev/arduino</param>
+            </hardware>
+        </xacro:unless>
+
+
+
+
+        <joint name="wheel_left_joint">
+
+            <command_interface name="velocity">
+
+                <param name="min">-1</param>
+                <param name="max">1</param>
+
+            </command_interface>
+
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+
+        </joint>
+
+
+
+        <joint name="wheel_right_joint">
+
+            <command_interface name="velocity">
+
+                <!-- bound the limits from -1 to 1 rad/sec -->
+                <param name="min">-1</param>
+                <param name="max">1</param>
+
+            </command_interface>
+
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+
+        </joint>
+
+
+    </ros2_control>
+
+</robot>
